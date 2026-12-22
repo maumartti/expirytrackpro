@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://expirytrackpro.com/sitemap.xml

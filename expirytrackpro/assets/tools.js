@@ -1,0 +1,8 @@
+(() => {
+const day=86400000, iso=d=>d.toISOString().slice(0,10);
+const today=()=>{const d=new Date();return new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));};
+const dateForm=document.querySelector("#date-calculator");
+if(dateForm){const start=dateForm.querySelector("#start-date"),end=dateForm.querySelector("#end-date");start.value=iso(today());end.value=iso(new Date(today().getTime()+30*day));const calc=()=>{const a=Date.parse(start.value+"T00:00:00Z"),b=Date.parse(end.value+"T00:00:00Z");if(!Number.isFinite(a)||!Number.isFinite(b))return;let diff=Math.round((b-a)/day);document.querySelector("#days-result").textContent=diff<0?Math.abs(diff)+" days overdue":diff===0?"Due today":diff+" days remaining";document.querySelector("#reminder-result").textContent=[90,60,30,14,7,1].map(n=>n+" days before: "+iso(new Date(b-n*day))).join(" · ");};dateForm.addEventListener("submit",e=>{e.preventDefault();calc();});calc();}
+const leadForm=document.querySelector("#reminder-calculator");
+if(leadForm){const date=leadForm.querySelector("#due-date");date.value=iso(new Date(today().getTime()+30*day));const calc=()=>{const t=Date.parse(date.value+"T00:00:00Z");let nums=leadForm.querySelector("#lead-days").value.split(",").map(x=>x.trim()).filter(Boolean).map(Number);if(!Number.isFinite(t)||!nums.length||nums.some(n=>!Number.isInteger(n)||n<0||n>3650)){document.querySelector("#lead-result").textContent="Enter a valid date and whole numbers from 0 to 3650.";return;}document.querySelector("#lead-result").textContent=[...new Set(nums)].sort((a,b)=>b-a).map(n=>n+" days before: "+iso(new Date(t-n*day))).join(" · ");};leadForm.addEventListener("submit",e=>{e.preventDefault();calc();});calc();}
+})();
