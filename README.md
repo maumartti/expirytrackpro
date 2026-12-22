@@ -5,6 +5,7 @@ Static, responsive English-language website for expirytrackpro.com. No npm, data
 ## Contents
 - `expirytrackpro/`: complete public website. This is the directory whose **contents** belong in the Apache DocumentRoot.
 - `source/content.py`: original page content and CSV template definitions.
+- `source/editorial.py`: subject-specific examples, workflow headings and spreadsheet tips.
 - `source/build.py`: Python 3 generator for HTML, sitemap and downloadable CSV templates. Existing CSS/JS/assets remain in the public directory.
 - `SEO-PLAN.md`: page-to-keyword map and launch checklist.
 
@@ -35,7 +36,7 @@ python3 -m http.server 8000 --directory expirytrackpro
 ```
 
 ## Editing and GitHub
-Keep `expirytrackpro/`, `source/`, this README and SEO-PLAN.md in the repository. Deploy only `expirytrackpro/`. To regenerate HTML after changing content, run `python3 source/build.py` from the repository root. Edit CSS and JavaScript in `expirytrackpro/assets/`. No environment variables or secrets are needed. Don't commit user data or real uploaded documents.
+Keep `expirytrackpro/`, `source/`, this README and SEO-PLAN.md in the repository. Deploy only `expirytrackpro/`. To regenerate HTML after changing content, run `python3 source/build.py` from the repository root. Edit editorial examples in `source/editorial.py` and CSS and JavaScript in `expirytrackpro/assets/`. No environment variables or secrets are needed. Don't commit user data or real uploaded documents.
 
 ## Preview limitations
 - The interactive demo stores fictional records only in the current browser's localStorage. It does not authenticate users, store attachments, send notifications or synchronize between users.
